@@ -3,8 +3,8 @@
   "WorkspaceRootPath": "D:\\Applications\\MovieReports\\MovieReports\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E131EE6C-349B-4D40-A128-DB0A57BA0EAA}|MovieReports\\MovieReports.csproj|d:\\applications\\moviereports\\moviereports\\moviereports\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{E131EE6C-349B-4D40-A128-DB0A57BA0EAA}|MovieReports\\MovieReports.csproj|solutionrelative:moviereports\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{8B2BEE90-87F9-4F3F-85B6-586064B8E940}|MovieReports\\MovieReports.csproj|d:\\applications\\moviereports\\moviereports\\moviereports\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{8B2BEE90-87F9-4F3F-85B6-586064B8E940}|MovieReports\\MovieReports.csproj|solutionrelative:moviereports\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     }
   ],
   "DocumentGroupContainers": [
@@ -25,7 +25,7 @@
               "ToolTip": "D:\\Applications\\MovieReports\\MovieReports\\MovieReports\\Form1.cs [Design]",
               "RelativeToolTip": "MovieReports\\Form1.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-30T14:14:21.57Z",
+              "WhenOpened": "2026-03-30T14:19:43.975Z",
               "EditorCaption": " [Design]"
             }
           ]
