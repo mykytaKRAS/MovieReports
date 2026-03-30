@@ -124,45 +124,40 @@ namespace MovieReports
                     return;
                 }
 
-                // =========================
-                // ЗБІР ДАНИХ З ВИБОРКИ
-                // =========================
                 var movies = new List<(string Title, string Director, string Genre, int Year, double Rating)>();
 
                 foreach (DataGridViewRow r in dgvMovies.Rows)
                 {
                     if (r.IsNewRow) continue;
-
                     string title = r.Cells["title"].Value?.ToString() ?? "";
                     string director = r.Cells["director"].Value?.ToString() ?? "";
                     string genre = r.Cells["genre"].Value?.ToString() ?? "";
                     int year = Convert.ToInt32(r.Cells["release_year"].Value);
                     double rating = Convert.ToDouble(r.Cells["rating"].Value);
-
                     movies.Add((title, director, genre, year, rating));
                 }
 
-                // Статистика
                 double avgRating = Math.Round(movies.Average(m => m.Rating), 2);
                 double maxRating = movies.Max(m => m.Rating);
                 double minRating = movies.Min(m => m.Rating);
                 int totalMovies = movies.Count;
 
-                var byGenre = movies.GroupBy(m => m.Genre)
-                                       .OrderByDescending(g => g.Count())
-                                       .ToList();
-
-                var byDirector = movies.GroupBy(m => m.Director)
-                                       .OrderByDescending(g => g.Count())
-                                       .ToList();
-
-                var top3 = movies.OrderByDescending(m => m.Rating)
-                                       .Take(3)
-                                       .ToList();
+                var byGenre = movies.GroupBy(m => m.Genre).OrderByDescending(g => g.Count()).ToList();
+                var byDirector = movies.GroupBy(m => m.Director).OrderByDescending(g => g.Count()).ToList();
+                var top3 = movies.OrderByDescending(m => m.Rating).Take(3).ToList();
 
                 // =========================
-                // WORD ДОКУМЕНТ
+                // ІМ'Я ФАЙЛУ
                 // =========================
+                string dateStamp = DateTime.Now.ToString("yyyy-MM-dd_HH-mm");
+                string genreLabel = cbGenre.SelectedItem?.ToString() == "All" ? "AllGenres" : cbGenre.SelectedItem?.ToString();
+                string searchLabel = string.IsNullOrWhiteSpace(txtSearch.Text) ? "" : "_Search-" + txtSearch.Text.Trim();
+                string fileName = $"Report_{genreLabel}{searchLabel}_{dateStamp}.docx";
+                string savePath = System.IO.Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                    fileName
+                );
+
                 Word.Application app = new Word.Application();
                 Word.Document doc = app.Documents.Add();
                 app.Visible = true;
@@ -175,7 +170,6 @@ namespace MovieReports
                 titlePar.Range.ParagraphFormat.Alignment = Word.WdParagraphAlignment.wdAlignParagraphCenter;
                 titlePar.Range.InsertParagraphAfter();
 
-                // Дата генерації
                 AppendText(doc, "Generated: " + DateTime.Now.ToString("dd.MM.yyyy HH:mm"), false);
                 AppendText(doc, "\n\n", false);
 
@@ -191,9 +185,8 @@ namespace MovieReports
                 AppendText(doc, minRating.ToString(), true);
                 AppendText(doc, "\n\n", false);
 
-                // ---------- TOP-3 ЗА РЕЙТИНГОМ ----------
+                // ---------- TOP-3 ----------
                 AppendText(doc, "TOP-3 MOVIES BY RATING\n", true);
-
                 for (int i = 0; i < top3.Count; i++)
                 {
                     var m = top3[i];
@@ -209,8 +202,6 @@ namespace MovieReports
 
                 // ---------- РОЗБИВКА ПО ЖАНРАХ ----------
                 AppendText(doc, "BREAKDOWN BY GENRE\n", true);
-
-
                 foreach (var g in byGenre)
                 {
                     double genreAvg = Math.Round(g.Average(m => m.Rating), 2);
@@ -223,8 +214,6 @@ namespace MovieReports
 
                 // ---------- РОЗБИВКА ПО РЕЖИСЕРАХ ----------
                 AppendText(doc, "BREAKDOWN BY DIRECTOR\n", true);
-
-
                 foreach (var d in byDirector)
                 {
                     double dirAvg = Math.Round(d.Average(m => m.Rating), 2);
@@ -233,8 +222,12 @@ namespace MovieReports
                     AppendText(doc, dirAvg.ToString(), true);
                     AppendText(doc, "\n", false);
                 }
-                AppendText(doc, "\n", false);
-             
+
+                // =========================
+                // ЗБЕРІГАЄМО
+                // =========================
+                doc.SaveAs2(savePath);
+                MessageBox.Show($"Звіт збережено:\n{savePath}", "Збережено", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
@@ -256,55 +249,64 @@ namespace MovieReports
 
         private void btnExcel_Click(object sender, EventArgs e)
         {
-            Excel.Application app = new Excel.Application();
-            app.Visible = true;
-
-            Excel.Workbook wb = app.Workbooks.Add();
-            Excel.Worksheet ws = wb.ActiveSheet;
-
-            Excel.Range headerRange = ws.Range[ws.Cells[1, 1], ws.Cells[1, 6]];
-            headerRange.Font.Bold = true;
-            headerRange.Interior.Color = System.Drawing.ColorTranslator.ToOle(System.Drawing.Color.SteelBlue);
-            headerRange.Font.Color = System.Drawing.ColorTranslator.ToOle(System.Drawing.Color.White);
-
-
-            for (int i = 0; i < dgvMovies.Columns.Count; i++)
+            try
             {
-                ws.Cells[1, i + 1] = dgvMovies.Columns[i].HeaderText;
-            }
+                // =========================
+                // ІМ'Я ФАЙЛУ
+                // =========================
+                string dateStamp = DateTime.Now.ToString("yyyy-MM-dd_HH-mm");
+                string genreLabel = cbGenre.SelectedItem?.ToString() == "All" ? "AllGenres" : cbGenre.SelectedItem?.ToString();
+                string searchLabel = string.IsNullOrWhiteSpace(txtSearch.Text) ? "" : "_Search-" + txtSearch.Text.Trim();
+                string fileName = $"Movies_{genreLabel}{searchLabel}_{dateStamp}.xlsx";
+                string savePath = System.IO.Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                    fileName
+                );
 
-            for (int i = 0; i < dgvMovies.Rows.Count; i++)
-            {
-                for (int j = 0; j < dgvMovies.Columns.Count; j++)
-                {
-                    ws.Cells[i + 2, j + 1] = dgvMovies.Rows[i].Cells[j].Value;
-                }
+                Excel.Application app = new Excel.Application();
+                app.Visible = true;
+
+                Excel.Workbook wb = app.Workbooks.Add();
+                Excel.Worksheet ws = wb.ActiveSheet;
+
+                Excel.Range headerRange = ws.Range[ws.Cells[1, 1], ws.Cells[1, dgvMovies.Columns.Count]];
+                headerRange.Font.Bold = true;
+                headerRange.Interior.Color = System.Drawing.ColorTranslator.ToOle(System.Drawing.Color.SteelBlue);
+                headerRange.Font.Color = System.Drawing.ColorTranslator.ToOle(System.Drawing.Color.White);
+
+                for (int i = 0; i < dgvMovies.Columns.Count; i++)
+                    ws.Cells[1, i + 1] = dgvMovies.Columns[i].HeaderText;
+
+                for (int i = 0; i < dgvMovies.Rows.Count; i++)
+                    for (int j = 0; j < dgvMovies.Columns.Count; j++)
+                        ws.Cells[i + 2, j + 1] = dgvMovies.Rows[i].Cells[j].Value;
+
+                for (int i = 1; i <= dgvMovies.Columns.Count; i++)
+                    ((Excel.Range)ws.Columns[i]).AutoFit();
+
+                // =========================
+                // ЗБЕРІГАЄМО
+                // =========================
+                wb.SaveAs(savePath);
+                MessageBox.Show($"Таблицю збережено:\n{savePath}", "Збережено", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            // Автоширина колонок
-            ws.Columns[1].AutoFit();
-            ws.Columns[2].AutoFit();
-            ws.Columns[3].AutoFit();
-            ws.Columns[4].AutoFit();
-            ws.Columns[5].AutoFit();
-            ws.Columns[6].AutoFit();
+            catch (Exception ex)
+            {
+                MessageBox.Show("Excel error: " + ex.Message);
+            }
         }
 
         private void btnLoad_Click(object sender, EventArgs e)
         {
-            // Збираємо кількість фільмів по жанрах з поточної виборки
             var genreCounts = new Dictionary<string, int>();
 
             foreach (DataGridViewRow r in dgvMovies.Rows)
             {
                 if (r.IsNewRow) continue;
-
                 string genre = r.Cells["genre"].Value?.ToString();
                 if (string.IsNullOrEmpty(genre)) continue;
-
-                if (genreCounts.ContainsKey(genre))
-                    genreCounts[genre]++;
-                else
-                    genreCounts[genre] = 1;
+                if (genreCounts.ContainsKey(genre)) genreCounts[genre]++;
+                else genreCounts[genre] = 1;
             }
 
             if (genreCounts.Count == 0)
@@ -315,6 +317,18 @@ namespace MovieReports
 
             var sorted = genreCounts.OrderByDescending(x => x.Value).ToList();
 
+            // =========================
+            // ІМ'Я ФАЙЛУ
+            // =========================
+            string dateStamp = DateTime.Now.ToString("yyyy-MM-dd_HH-mm");
+            string genreLabel = cbGenre.SelectedItem?.ToString() == "All" ? "AllGenres" : cbGenre.SelectedItem?.ToString();
+            string searchLabel = string.IsNullOrWhiteSpace(txtSearch.Text) ? "" : "_Search-" + txtSearch.Text.Trim();
+            string fileName = $"GenreChart_{genreLabel}{searchLabel}_{dateStamp}.xlsx";
+            string savePath = System.IO.Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                fileName
+            );
+
             Excel.Application app = new Excel.Application();
             app.Visible = true;
 
@@ -322,9 +336,6 @@ namespace MovieReports
             Excel.Worksheet ws = wb.ActiveSheet;
             ws.Name = "Genre Chart";
 
-            // =========================
-            // ЗАГОЛОВКИ ТАБЛИЦІ
-            // =========================
             ws.Cells[1, 1] = "Genre";
             ws.Cells[1, 2] = "Number of Movies";
 
@@ -333,46 +344,30 @@ namespace MovieReports
             headerRange.Interior.Color = System.Drawing.ColorTranslator.ToOle(System.Drawing.Color.SteelBlue);
             headerRange.Font.Color = System.Drawing.ColorTranslator.ToOle(System.Drawing.Color.White);
 
-            // =========================
-            // ДАНІ
-            // =========================
             for (int i = 0; i < sorted.Count; i++)
             {
                 ws.Cells[i + 2, 1] = sorted[i].Key;
                 ws.Cells[i + 2, 2] = sorted[i].Value;
             }
 
-            // Автоширина колонок
-            ws.Columns[1].AutoFit();
-            ws.Columns[2].AutoFit();
+    ((Excel.Range)ws.Columns[1]).AutoFit();
+            ((Excel.Range)ws.Columns[2]).AutoFit();
 
-            // =========================
-            // ДІАГРАМА
-            // =========================
             Excel.ChartObjects chartObjects = ws.ChartObjects();
             Excel.ChartObject chartObject = chartObjects.Add(
-                Left: 10,
-                Top: (sorted.Count + 3) * 20,
-                Width: 500,
-                Height: 350
+                Left: 10, Top: (sorted.Count + 3) * 20, Width: 500, Height: 350
             );
 
             Excel.Chart chart = chartObject.Chart;
-
-            // Діапазон даних
             Excel.Range dataRange = ws.Range[ws.Cells[1, 1], ws.Cells[sorted.Count + 1, 2]];
             chart.SetSourceData(dataRange);
-
-            // Тип — стовпчаста
             chart.ChartType = Excel.XlChartType.xlColumnClustered;
-
-            // Заголовок діаграми
             chart.HasTitle = true;
             chart.ChartTitle.Text = "Movies by Genre";
             chart.ChartTitle.Font.Size = 14;
             chart.ChartTitle.Font.Bold = true;
+            chart.HasLegend = false;
 
-            // Підписи осей
             Excel.Axis axisX = (Excel.Axis)chart.Axes(Excel.XlAxisType.xlCategory);
             axisX.HasTitle = true;
             axisX.AxisTitle.Text = "Genre";
@@ -382,11 +377,13 @@ namespace MovieReports
             axisY.AxisTitle.Text = "Number of Movies";
             axisY.MajorUnit = 1;
 
-            // Підписи значень над стовпцями
             chart.ApplyDataLabels();
 
-            // Легенда прибираємо (і так зрозуміло)
-            chart.HasLegend = false;
+            // =========================
+            // ЗБЕРІГАЄМО
+            // =========================
+            wb.SaveAs(savePath);
+            MessageBox.Show($"Діаграму збережено:\n{savePath}", "Збережено", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }
