@@ -1,0 +1,36 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Applications\\MovieReports\\MovieReports\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{387A3E16-C717-495A-AA5D-C83DC0EF53C4}|MovieReports\\MovieReports.csproj|d:\\applications\\moviereports\\moviereports\\moviereports\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{387A3E16-C717-495A-AA5D-C83DC0EF53C4}|MovieReports\\MovieReports.csproj|solutionrelative:moviereports\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Form1.cs [Design]",
+              "DocumentMoniker": "D:\\Applications\\MovieReports\\MovieReports\\MovieReports\\Form1.cs",
+              "RelativeDocumentMoniker": "MovieReports\\Form1.cs",
+              "ToolTip": "D:\\Applications\\MovieReports\\MovieReports\\MovieReports\\Form1.cs [Design]",
+              "RelativeToolTip": "MovieReports\\Form1.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-30T13:45:27.913Z",
+              "EditorCaption": " [Design]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
