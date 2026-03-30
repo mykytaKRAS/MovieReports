@@ -9,6 +9,10 @@
     {
       "AbsoluteMoniker": "D:0:0:{8B2BEE90-87F9-4F3F-85B6-586064B8E940}|MovieReports\\MovieReports.csproj|D:\\Applications\\MovieReports\\MovieReports\\moviereports\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{8B2BEE90-87F9-4F3F-85B6-586064B8E940}|MovieReports\\MovieReports.csproj|solutionrelative:moviereports\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8B2BEE90-87F9-4F3F-85B6-586064B8E940}|MovieReports\\MovieReports.csproj|d:\\applications\\moviereports\\moviereports\\moviereports\\app.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{8B2BEE90-87F9-4F3F-85B6-586064B8E940}|MovieReports\\MovieReports.csproj|solutionrelative:moviereports\\app.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,7 +22,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Bookmark",
@@ -26,13 +30,26 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "App.config",
+              "DocumentMoniker": "D:\\Applications\\MovieReports\\MovieReports\\MovieReports\\App.config",
+              "RelativeDocumentMoniker": "MovieReports\\App.config",
+              "ToolTip": "D:\\Applications\\MovieReports\\MovieReports\\MovieReports\\App.config",
+              "RelativeToolTip": "MovieReports\\App.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-03-30T16:52:41.942Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Form1.cs",
               "DocumentMoniker": "D:\\Applications\\MovieReports\\MovieReports\\MovieReports\\Form1.cs",
               "RelativeDocumentMoniker": "MovieReports\\Form1.cs",
-              "ToolTip": "D:\\Applications\\MovieReports\\MovieReports\\MovieReports\\Form1.cs",
-              "RelativeToolTip": "MovieReports\\Form1.cs",
-              "ViewState": "AgIAAGIBAAAAAAAAAAAowHIBAABTAAAAAAAAAA==",
+              "ToolTip": "D:\\Applications\\MovieReports\\MovieReports\\MovieReports\\Form1.cs*",
+              "RelativeToolTip": "MovieReports\\Form1.cs*",
+              "ViewState": "AgIAABsAAAAAAAAAAAAYwCYAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-30T14:30:24.204Z",
               "EditorCaption": ""
@@ -43,8 +60,8 @@
               "Title": "Form1.cs [Design]",
               "DocumentMoniker": "D:\\Applications\\MovieReports\\MovieReports\\MovieReports\\Form1.cs",
               "RelativeDocumentMoniker": "MovieReports\\Form1.cs",
-              "ToolTip": "D:\\Applications\\MovieReports\\MovieReports\\MovieReports\\Form1.cs [Design]",
-              "RelativeToolTip": "MovieReports\\Form1.cs [Design]",
+              "ToolTip": "D:\\Applications\\MovieReports\\MovieReports\\MovieReports\\Form1.cs [Design]*",
+              "RelativeToolTip": "MovieReports\\Form1.cs [Design]*",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-30T14:26:29.575Z",
               "EditorCaption": " [Design]"

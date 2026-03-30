@@ -36,7 +36,7 @@ namespace MovieReports
                 conn.Open();
 
                 string sql = @"
-                    SELECT m.id, m.title, m.release_year, m.rating,
+                    SELECT m.title, m.release_year, m.rating,
                            d.full_name AS director,
                            g.name AS genre
                     FROM movies m
@@ -74,11 +74,41 @@ namespace MovieReports
                 cbGenre.SelectedIndex = 0;
             }
         }
+        private void ApplyFilters()
+        {
+            if (!(dgvMovies.DataSource is DataTable dt)) return;
+
+            List<string> filters = new List<string>();
+
+
+            if (!string.IsNullOrWhiteSpace(txtSearch.Text))
+                filters.Add($"title LIKE '%{txtSearch.Text}%'");
+
+
+            if (!string.IsNullOrWhiteSpace(txtDirector.Text))
+                filters.Add($"director LIKE '%{txtDirector.Text}%'");
+
+
+            if (!string.IsNullOrWhiteSpace(txtYear.Text) && int.TryParse(txtYear.Text, out _))
+                filters.Add($"release_year = {txtYear.Text}");
+
+
+            if (!string.IsNullOrWhiteSpace(txtValueBiggerThan.Text) && double.TryParse(txtValueBiggerThan.Text, out _))
+                filters.Add($"rating > {txtValueBiggerThan.Text.Replace(",", ".")}");
+
+
+            if (!string.IsNullOrWhiteSpace(txtValueLesserThan.Text) && double.TryParse(txtValueLesserThan.Text, out _))
+                filters.Add($"rating < {txtValueLesserThan.Text.Replace(",", ".")}");
+
+            if (cbGenre.SelectedItem != null && cbGenre.SelectedItem.ToString() != "All")
+                filters.Add($"genre = '{cbGenre.SelectedItem.ToString()}'");
+
+            dt.DefaultView.RowFilter = string.Join(" AND ", filters);
+        }
 
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
-            (dgvMovies.DataSource as DataTable).DefaultView.RowFilter =
-        $"title LIKE '%{txtSearch.Text}%'";
+            ApplyFilters();
         }
 
         private void cbGenre_SelectedIndexChanged(object sender, EventArgs e)
@@ -94,7 +124,7 @@ namespace MovieReports
                 conn.Open();
 
                 string sql = @"
-            SELECT m.id, m.title, m.release_year, m.rating,
+            SELECT m.title, m.release_year, m.rating,
                    d.full_name AS director,
                    g.name AS genre
             FROM movies m
@@ -112,8 +142,28 @@ namespace MovieReports
 
                 dgvMovies.DataSource = dt;
             }
+            ApplyFilters();
         }
 
+        private void txtDirector_TextChanged(object sender, EventArgs e)
+        {
+            ApplyFilters();
+        }
+
+        private void txtYear_TextChanged(object sender, EventArgs e)
+        {
+            ApplyFilters();
+        }
+
+        private void txtValueBiggerThan_TextChanged(object sender, EventArgs e)
+        {
+            ApplyFilters();
+        }
+
+        private void txtValueLesserThan_TextChanged(object sender, EventArgs e)
+        {
+            ApplyFilters();
+        }
         private void btnWord_Click(object sender, EventArgs e)
         {
             try
@@ -385,5 +435,6 @@ namespace MovieReports
             wb.SaveAs(savePath);
             MessageBox.Show($"Діаграму збережено:\n{savePath}", "Збережено", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+
     }
 }
